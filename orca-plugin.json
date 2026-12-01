@@ -1,0 +1,26 @@
+{
+  "manifestVersion": 2,
+  "id": "project-board",
+  "name": "Project Board · 项目看板",
+  "version": "0.2.0",
+  "description": "A local board for Orca Bot Items: scan project progress, filter cards, and read item activity.",
+  "author": { "name": "音不绝", "url": "https://github.com/l1155665" },
+  "repository": "https://github.com/l1155665/orca-project-board",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.283" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.mjs",
+  "contributes": {
+    "panels": [
+      { "id": "project-board", "title": "项目看板速览", "icon": "blocks", "ui": "components", "entry": "src/panel.tsx" }
+    ],
+    "customEditors": [
+      { "id": "project-board", "title": "项目看板", "extensions": [".projectboard"], "entry": "src/board.html", "frame": "isolated" }
+    ],
+    "newFiles": [
+      { "id": "new-project-board", "title": "项目看板 · Project Board", "extension": ".projectboard", "template": "Project Board.projectboard" }
+    ]
+  },
+  "capabilities": [{ "kind": "workspace:read" }, { "kind": "storage:own" }]
+}

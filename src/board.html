@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目看板 · Project Board</title>
+  <link rel="stylesheet" href="./board.css">
+</head>
+<body>
+  <a class="skip" href="#work-area">跳到事项</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="项目导航">
+      <div class="identity"><span class="eyebrow">PROJECT BOARD</span><strong>项目看板</strong></div>
+      <div class="nav-heading">项目</div>
+      <nav id="projects" aria-label="项目列表"></nav>
+    </aside>
+    <main id="work-area" tabindex="-1">
+      <header class="page-head">
+        <div><p class="eyebrow">ORCA ITEMS</p><h1 id="title">全部项目</h1><p id="connection" class="muted" role="status">正在读取本机 Orca…</p></div>
+        <div class="header-actions">
+          <label for="bot">事项来源</label>
+          <select id="bot" disabled><option value="">选择本机 Bot</option></select>
+          <button id="refresh" type="button">刷新</button>
+        </div>
+      </header>
+      <div class="overview" aria-label="项目概览">
+        <div><span>活跃</span><strong id="active">—</strong></div>
+        <div><span>待你处理</span><strong id="review">—</strong></div>
+        <div><span>已完成</span><strong id="done">—</strong></div>
+        <div><span id="worker-label">Worker 在跑</span><strong id="workers">—</strong></div>
+      </div>
+      <div class="toolbar" aria-label="筛选事项">
+        <input id="search" type="search" aria-label="搜索事项" placeholder="搜索标题、项目、标签或 # 编号" autocomplete="off">
+        <select id="project" aria-label="筛选项目"><option value="">全部项目</option></select>
+        <select id="scope" aria-label="事项范围">
+          <option value="active">活跃事项</option><option value="review">待你处理</option><option value="history">已完成与取消</option><option value="all">全部状态</option>
+        </select>
+        <select id="status" aria-label="筛选状态"><option value="">不限制状态</option></select>
+        <div class="switch" role="group" aria-label="布局">
+          <button data-view="board" type="button" aria-pressed="true">看板</button><button data-view="list" type="button" aria-pressed="false">列表</button>
+        </div>
+      </div>
+      <div class="result-head"><span id="result-count" class="muted" role="status"></span><button id="clear" type="button" class="quiet">清除筛选</button></div>
+      <section id="results" aria-label="事项" aria-busy="true"><p class="empty">正在连接本机 Orca。</p></section>
+    </main>
+  </div>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <header class="drawer-head"><div><p id="detail-key" class="eyebrow"></p><h2 id="detail-title"></h2></div><button id="close" type="button" autofocus>关闭</button></header>
+    <div id="detail-body" class="drawer-body" aria-live="polite"></div>
+  </dialog>
+  <script type="module" src="./board-ui.mjs"></script>
+</body>
+</html>
